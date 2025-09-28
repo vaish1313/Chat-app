@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const backendUrl = "http://localhost:3001";
 
-  // Safely select all required DOM elements
   const getEl = (id) => {
     const el = document.getElementById(id);
     if (!el) {
@@ -46,16 +45,15 @@ document.addEventListener("DOMContentLoaded", () => {
     !showSignupBtn ||
     !showLoginBtn
   ) {
-    return; // Stop script if missing required HTML
+    return;
   }
 
   let currentUser = null;
   const currentRoom = "Fun Friday Group";
   let socket;
   let isAnonymousMode = false;
-  let currentSocketId = null; // Track own socket id to classify outgoing messages
+  let currentSocketId = null;
 
-  // Escape HTML for all dynamic user content
   function escapeHTML(str) {
     return str
       ? str.replace(
@@ -135,7 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderMessage(message, isHistory = false) {
     const messageElement = document.createElement("div");
 
-    // Determine outgoing versus incoming using socket ID
     const isOutgoing =
       (socket && message.socketId && message.socketId === currentSocketId) ||
       (!message.socketId && message.user === currentUser);
@@ -199,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
       socket = io(backendUrl);
 
       socket.on("connect", () => {
-        currentSocketId = socket.id; // Store socket id for outgoing message detection
+        currentSocketId = socket.id;
         socket.emit("join_room", { username: currentUser, room: currentRoom });
       });
 

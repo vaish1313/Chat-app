@@ -1,4 +1,3 @@
-// --- Imports ---
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -8,16 +7,14 @@ const bcrypt = require("bcrypt");
 
 require("dotenv").config();
 
-// --- Main Application Logic ---
 async function startServer() {
   let dbPool;
   try {
-    // Initialize the database and tables, then get the connection pool
     dbPool = await initializeDatabase();
-    console.log("✅ Database and tables are ready.");
+    console.log("Database and tables are ready.");
   } catch (error) {
-    console.error("❌ Failed to initialize database:", error);
-    process.exit(1); // Exit if DB setup fails
+    console.error("Failed to initialize database:", error);
+    process.exit(1);
   }
 
   const app = express();
@@ -80,14 +77,13 @@ async function startServer() {
   io.on("connection", (socket) => {
     console.log(`A user connected: ${socket.id}`);
 
-    // Initialize anonymous mode false and store user info on socket.data
     socket.data.anonymousMode = false;
 
     socket.on("join_room", async ({ username, room }) => {
       socket.join(room);
       socket.data.room = room;
       socket.data.username = username;
-      socket.data.anonymousMode = false; // Reset on join or you can track persistent state as needed
+      socket.data.anonymousMode = false;
       console.log(`${username} joined room: ${room}`);
 
       try {
@@ -95,12 +91,10 @@ async function startServer() {
           "SELECT username, text, DATE_FORMAT(created_at, '%h:%i %p') as timestamp FROM messages WHERE room = ? ORDER BY created_at ASC";
         const [messages] = await dbPool.execute(sql, [room]);
 
-        // Format messages — note: usernames here are stored as sent, no anonymization for history.
-        // You may want to add anonymization logic here if you want historical messages to respect anonymity.
         const formattedMessages = messages.map((msg) => ({
           ...msg,
           user: msg.username,
-          socketId: null, // Historical messages won't have socketId mapped reliably
+          socketId: null,
         }));
 
         socket.emit("load_messages", formattedMessages);
@@ -109,11 +103,9 @@ async function startServer() {
       }
     });
 
-    // Handle anonymous toggle from client
     socket.on("anonymous_toggle", (isAnonymous) => {
       socket.data.anonymousMode = isAnonymous;
 
-      // Broadcast to others in the room that this user changed anonymous mode
       const displayName = isAnonymous ? "Anonymous" : socket.data.username;
 
       io.to(socket.data.room).emit("user_anon_update", {
@@ -154,17 +146,16 @@ async function startServer() {
 
     socket.on("disconnect", () => {
       console.log(`A user disconnected: ${socket.id}`);
-      // Optional: you could broadcast that user left and/or clean up state
     });
   });
 
   // Server Listener
   server.listen(PORT, () => {
-    console.log(`🚀 Backend server running on port ${PORT}`);
+    console.log(`Backend server running on port ${PORT}`);
   });
 }
 
-// Database initialization (unchanged)
+// Database initialization
 async function initializeDatabase() {
   const tempConnection = await mysql.createConnection({
     host: process.env.DB_HOST,
@@ -212,5 +203,4 @@ async function initializeDatabase() {
   return dbPool;
 }
 
-// Start the entire application
 startServer();
