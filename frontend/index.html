@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  </head>
+  <body>
+    <div id="auth-view">
+      <div class="auth-container">
+        <div class="form-container" id="login-form-container">
+          <form id="login-form">
+            <h2>Welcome Back! 👋</h2>
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="Email" name="email" required />
+            </div>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                placeholder="Password"
+                name="password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn">Log In</button>
+            <p class="form-switch">
+              Don't have an account? <a href="#" id="show-signup">Sign Up</a>
+            </p>
+          </form>
+        </div>
+
+        <div
+          class="form-container"
+          id="signup-form-container"
+          style="display: none"
+        >
+          <form id="signup-form">
+            <h2>Create Account 🚀</h2>
+            <div class="input-group">
+              <i class="fas fa-user"></i>
+              <input
+                type="text"
+                placeholder="Username"
+                name="username"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="Email" name="email" required />
+            </div>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                placeholder="Password"
+                name="password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn">Sign Up</button>
+            <p class="form-switch">
+              Already have an account? <a href="#" id="show-login">Log In</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-view" class="hidden">
+      <div class="chat-container">
+        <header class="chat-header">
+          <div class="header-left">
+            <i class="fas fa-arrow-left"></i>
+            <img
+              src="https://i.pravatar.cc/150?u=group"
+              alt="Group Avatar"
+              class="group-avatar"
+            />
+            <h1 class="group-name">Fun Friday Group</h1>
+          </div>
+          <div class="header-right">
+            <button id="incognito-toggle" class="icon-btn">
+              <i class="fas fa-user-secret"></i>
+            </button>
+          </div>
+        </header>
+
+        <main class="chat-messages"></main>
+
+        <form class="chat-input-area">
+          <div class="input-wrapper">
+            <input type="text" placeholder="Type a message ..." />
+            <i class="fas fa-paperclip"></i>
+            <i class="fas fa-camera"></i>
+          </div>
+          <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
